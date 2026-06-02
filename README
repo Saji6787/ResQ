@@ -1,44 +1,32 @@
 # ResQ (Resume Quality)
 > Menyelamatkan riwayat hidup Anda dari penyaringan otomatis Applicant Tracking System (ATS).
 
-![ResQ Banner](https://via.placeholder.com/1000x300?text=ResQ+-+ATS+Resume+Scanner+%26+Builder)
-
-[![Next.js](https://img.shields.io/badge/Frontend-Next.js-black?style=flat&logo=next.js)](#)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat&logo=fastapi)](#)
-[![spaCy](https://img.shields.io/badge/NLP-spaCy-09A3D5?style=flat&logo=spacy)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
-## Tentang Proyek
+[] Tentang Proyek
 Ribuan kandidat berkualifikasi tinggi ditolak setiap harinya bukan karena kurangnya keterampilan, melainkan karena format riwayat hidup (CV) mereka gagal diproses oleh perangkat lunak *Applicant Tracking System* (ATS). ResQ adalah platform komprehensif yang dirancang untuk menjembatani kesenjangan tersebut. Menggunakan pendekatan *Natural Language Processing* (NLP) Hibrida—menggabungkan ekspresi reguler (RegEx) berbasis aturan, *Term Frequency-Inverse Document Frequency* (TF-IDF), dan *Named Entity Recognition* melalui spaCy—ResQ memindai CV berformat PDF persis seperti cara kerja sistem ATS di perusahaan multinasional. Platform ini memberikan evaluasi objektif, umpan balik yang dapat ditindaklanjuti, serta fasilitas pembuat CV bawaan untuk membantu pencari kerja menyempurnakan dokumen mereka secara langsung.
 
-## Fitur Utama
-* **Ekstraksi CV Pintar:** Mengekstrak teks mentah dari PDF dengan tata letak kompleks, diproses sepenuhnya di sisi klien menggunakan `pdf.js` untuk efisiensi beban kerja *server*.
-* **Mesin Penilai NLP Hibrida:**
-  * *Aturan Deterministik:* Memvalidasi format, panjang dokumen, dan kelengkapan informasi kontak secara presisi.
-  * *Machine Learning (spaCy):* Mengekstrak entitas kunci dari teks yang tidak terstruktur, seperti Keahlian, Nama Organisasi, dan Durasi Pengalaman.
-  * *TF-IDF Similarity:* Menghitung persentase kecocokan kata kunci secara matematis antara isi CV dan deskripsi lowongan pekerjaan (*Job Description*).
-* **Umpan Balik Tindakan (Actionable Feedback):** Tidak sekadar memberikan skor akhir, sistem mengidentifikasi kekurangan secara spesifik dan memberikan instruksi perbaikan teknis.
-* **Pembuat CV ATS Terintegrasi:** Generator riwayat hidup interaktif berbasis React untuk menghasilkan dokumen PDF yang dijamin kompatibel dengan standar pembacaan mesin ATS.
+[] Fitur Utama
+I. Ekstraksi CV Pintar: Mengekstrak teks mentah dari PDF dengan tata letak kompleks, diproses sepenuhnya di sisi klien menggunakan `pdf.js` untuk efisiensi beban kerja *server*.
+II. Mesin Penilai NLP Hibrida:
+    A. *Aturan Deterministik:* Memvalidasi format, panjang dokumen, dan kelengkapan informasi kontak secara presisi.
+    B. *Machine Learning (spaCy):* Mengekstrak entitas kunci dari teks yang tidak terstruktur, seperti Keahlian, Nama Organisasi, dan Durasi Pengalaman.
+    C. *TF-IDF Similarity:* Menghitung persentase kecocokan kata kunci secara matematis antara isi CV dan deskripsi lowongan pekerjaan (*Job Description*).
+III. Umpan Balik Tindakan (Actionable Feedback): Tidak sekadar memberikan skor akhir, sistem mengidentifikasi kekurangan secara spesifik dan memberikan instruksi perbaikan teknis.
+IV. Pembuat CV ATS Terintegrasi: Generator riwayat hidup interaktif berbasis React untuk menghasilkan dokumen PDF yang dijamin kompatibel dengan standar pembacaan mesin ATS.
 
-## Arsitektur & Teknologi
-Proyek ini mengadopsi Arsitektur Terpisah (*Decoupled Architecture*), memisahkan antarmuka pengguna dari beban komputasi NLP yang berat guna mengoptimalkan performa.
+[] Arsitektur & Teknologi
+Proyek ini mengadopsi Arsitektur Terpisah (Decoupled Architecture), memisahkan antarmuka pengguna dari beban komputasi NLP yang berat guna mengoptimalkan performa.
 
-**Frontend (Sisi Klien)**
-* Kerangka Kerja Utama: Next.js (React)
-* Tata Letak & Antarmuka: Tailwind CSS
-* Ekstraksi PDF: pdf.js
-* Pembangkit PDF: html2pdf.js / react-to-print
+Frontend (Sisi Klien)
+I. Kerangka Kerja Utama: Next.js (React)
+II. Tata Letak & Antarmuka: Tailwind CSS
+III. Ekstraksi PDF: pdf.js
+IV. Pembangkit PDF: html2pdf.js / react-to-print
 
-**Backend (Layanan Mikro AI/NLP)**
-* Kerangka Kerja API: FastAPI (Python)
-* Mesin NLP: spaCy (`en_core_web_sm` / model kustom)
-* Pembelajaran Mesin: scikit-learn (TF-IDF Vectorizer)
-* Utilitas: Regex, PyMuPDF (sebagai pengurai cadangan)
+Backend (Layanan Mikro AI/NLP)
+I. Kerangka Kerja API: FastAPI (Python)
+II. Mesin NLP: spaCy (`en_core_web_sm` / model kustom)
+III. Pembelajaran Mesin: scikit-learn (TF-IDF Vectorizer)
+IV. Utilitas: Regex, PyMuPDF (sebagai pengurai cadangan)
 
-## Privasi Data
+[] Privasi Data
 ResQ dibangun dengan mengutamakan prinsip keamanan data. Seluruh dokumen CV yang diunggah diproses di dalam memori (*in-memory*) selama fase evaluasi dan akan langsung dihapus setelah proses selesai. Sistem ini tidak menyimpan Data Pribadi (*Personally Identifiable Information* / PII) di dalam basis data persisten tanpa persetujuan eksplisit dari pengguna.
-
-## Penulis
-**[Nama Lengkap Anda]**
-*Mahasiswa Teknik Informatika | Pengembang Perangkat Lunak*
-[LinkedIn](https://linkedin.com/in/username) | [Situs Portofolio](https://namakamu.com)
